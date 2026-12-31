@@ -1,0 +1,201 @@
+{
+ "id": "map_646be266c10b",
+ "name": "Sài Gòn mẫu",
+ "createdAt": 1798683833951,
+ "updatedAt": 1798683833954,
+ "schemaVersion": 1,
+ "revision": 33,
+ "identifierMode": "number",
+ "stations": [
+  {
+   "id": "st_b1b5085a3aca",
+   "name": "Saigon Central",
+   "lng": 106.6985,
+   "lat": 10.7713,
+   "status": "underground",
+   "defaultFloor": null
+  },
+  {
+   "id": "st_adf212ff94a0",
+   "name": "Ba Son",
+   "lng": 106.7065,
+   "lat": 10.7835,
+   "status": "underground",
+   "defaultFloor": null
+  },
+  {
+   "id": "st_c0def1fedc55",
+   "name": "Văn Thánh",
+   "lng": 106.7155,
+   "lat": 10.7962,
+   "status": "sky",
+   "defaultFloor": null
+  },
+  {
+   "id": "st_7304b2a0a6aa",
+   "name": "Thảo Điền",
+   "lng": 106.7335,
+   "lat": 10.8007,
+   "status": "sky",
+   "defaultFloor": null
+  },
+  {
+   "id": "st_5025a6cc74f2",
+   "name": "Chợ Lớn",
+   "lng": 106.6601,
+   "lat": 10.752,
+   "status": "sky",
+   "defaultFloor": null
+  },
+  {
+   "id": "st_0a58172fc12f",
+   "name": "Phú Nhuận",
+   "lng": 106.678,
+   "lat": 10.799,
+   "status": "sky",
+   "defaultFloor": null
+  },
+  {
+   "id": "st_eec5892a0f65",
+   "name": "Thủ Thiêm",
+   "lng": 106.72,
+   "lat": 10.772,
+   "status": "sky",
+   "defaultFloor": null
+  }
+ ],
+ "lines": [
+  {
+   "id": "ln_6427071c404c",
+   "identifierType": "number",
+   "identifier": "1",
+   "displayColor": "#1E9E57"
+  },
+  {
+   "id": "ln_339b87b7ab0e",
+   "identifierType": "number",
+   "identifier": "2",
+   "displayColor": "#4FB5EE"
+  },
+  {
+   "id": "ln_c279409bfa74",
+   "identifierType": "number",
+   "identifier": "3",
+   "displayColor": "#E0489B"
+  }
+ ],
+ "railEdges": [
+  {
+   "id": "re_fbfe15195479",
+   "lineId": "ln_6427071c404c",
+   "a": "st_b1b5085a3aca",
+   "b": "st_adf212ff94a0"
+  },
+  {
+   "id": "re_710ece9e06a7",
+   "lineId": "ln_6427071c404c",
+   "a": "st_adf212ff94a0",
+   "b": "st_c0def1fedc55"
+  },
+  {
+   "id": "re_181c1a05516c",
+   "lineId": "ln_6427071c404c",
+   "a": "st_c0def1fedc55",
+   "b": "st_7304b2a0a6aa"
+  },
+  {
+   "id": "re_3dbb9e11427c",
+   "lineId": "ln_339b87b7ab0e",
+   "a": "st_b1b5085a3aca",
+   "b": "st_adf212ff94a0"
+  },
+  {
+   "id": "re_3e8189c5590f",
+   "lineId": "ln_339b87b7ab0e",
+   "a": "st_adf212ff94a0",
+   "b": "st_eec5892a0f65"
+  },
+  {
+   "id": "re_4c248b676e4b",
+   "lineId": "ln_c279409bfa74",
+   "a": "st_5025a6cc74f2",
+   "b": "st_b1b5085a3aca"
+  },
+  {
+   "id": "re_251e983fda6e",
+   "lineId": "ln_c279409bfa74",
+   "a": "st_b1b5085a3aca",
+   "b": "st_0a58172fc12f"
+  }
+ ],
+ "walkEdges": [
+  {
+   "id": "we_9075d75ff312",
+   "a": "st_0a58172fc12f",
+   "b": "st_c0def1fedc55"
+  },
+  {
+   "id": "we_1085e6c69253",
+   "a": "st_b1b5085a3aca",
+   "b": "st_adf212ff94a0"
+  }
+ ],
+ "floors": [
+  {
+   "stationId": "st_b1b5085a3aca",
+   "lineId": "ln_6427071c404c",
+   "floor": -1
+  },
+  {
+   "stationId": "st_adf212ff94a0",
+   "lineId": "ln_6427071c404c",
+   "floor": -1
+  },
+  {
+   "stationId": "st_c0def1fedc55",
+   "lineId": "ln_6427071c404c",
+   "floor": 1
+  },
+  {
+   "stationId": "st_7304b2a0a6aa",
+   "lineId": "ln_6427071c404c",
+   "floor": 1
+  },
+  {
+   "stationId": "st_b1b5085a3aca",
+   "lineId": "ln_339b87b7ab0e",
+   "floor": -2
+  },
+  {
+   "stationId": "st_adf212ff94a0",
+   "lineId": "ln_339b87b7ab0e",
+   "floor": -2
+  },
+  {
+   "stationId": "st_eec5892a0f65",
+   "lineId": "ln_339b87b7ab0e",
+   "floor": 1
+  },
+  {
+   "stationId": "st_5025a6cc74f2",
+   "lineId": "ln_c279409bfa74",
+   "floor": 1
+  },
+  {
+   "stationId": "st_b1b5085a3aca",
+   "lineId": "ln_c279409bfa74",
+   "floor": -3
+  },
+  {
+   "stationId": "st_0a58172fc12f",
+   "lineId": "ln_c279409bfa74",
+   "floor": 1
+  }
+ ],
+ "colorLedger": {
+  "1": "#1E9E57",
+  "2": "#4FB5EE",
+  "3": "#E0489B"
+ },
+ "camera2D": null
+}

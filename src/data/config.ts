@@ -1,0 +1,25 @@
+/** Every adjustable default lives here. Rationale: docs/DECISIONS.md */
+export const CONFIG = {
+  GAME_NAME: 'Metro Sandbox',
+  SIGNATURE: 'Metro Sandbox Operations',
+  SCHEMA_VERSION: 1,
+  TIME_ZONE: 'Asia/Ho_Chi_Minh',
+  AUTOSAVE_MS: 400,
+  // confirmed by the project owner, 31/12/2026: identifier system is chosen once per map; boarding station is free
+  FARE_PER_HOP_VND: 8000,
+  CENTRAL_RADIUS_KM: 100,
+  WALK_KMH: 4.5,
+  RAIL_KMH: 35,
+  DWELL_PER_HOP_S: 30,
+  LINE_CHANGE_S: 120,
+  DEPART_AFTER_MIN: 15,
+  WATER_BUFFER_M: { river: 15, canal: 10, stream: 5, other: 5 } as Record<string, number>,
+  FLOOR_MAX: 9,
+  VISUAL_CYCLE_MS: 72 * 3600 * 1000,
+  TINT_REFRESH_MS: 45_000,
+  VIETNAM_BOUNDS: [102.0, 8.2, 109.6, 23.5] as [number, number, number, number],
+  TILES_URL: '/tiles/vietnam.pmtiles',
+  TILE_ZOOM: 14,
+  CAMERA: { yawDeg: 75, pitchDeg: 12, fov: 56, eye: 1.62, back: 1.15 },
+  TRAIN: { wait: 4, approach: 9, open: 1.5, dwell: 27, close: 1.5, depart: 8 },
+} as const

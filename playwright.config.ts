@@ -1,0 +1,2 @@
+import { defineConfig } from '@playwright/test'
+export default defineConfig({ testDir: 'tests/e2e', timeout: 45_000, fullyParallel: true, workers: 3, reporter: 'line', use: { baseURL: 'http://localhost:5317', channel: 'msedge', actionTimeout: 8000, viewport: { width: 1280, height: 720 }, launchOptions: { args: ['--ignore-gpu-blocklist', '--enable-gpu', '--use-angle=d3d11'] } }, webServer: { command: 'npm run dev', url: 'http://localhost:5317', reuseExistingServer: true } })

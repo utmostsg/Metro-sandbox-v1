@@ -1,0 +1,10 @@
+node_modules
+dist
+.env.local
+*.pmtiles
+test-results
+playwright-report
+*.blend1
+.shots
+dist-single
+release
