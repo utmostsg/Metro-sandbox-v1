@@ -1,8 +1,8 @@
 import type { Map as MapGL, StyleSpecification } from 'maplibre-gl'
-import { embeddedJson } from '../data/embedded'
+import { assetUrl, embeddedJson } from '../data/embedded'
 import { archiveUrl } from './archive'
 import type { MapTheme } from '../time/clock'
-const geo = (p: string) => embeddedJson(p) ?? p
+const geo = (p: string) => embeddedJson(p) ?? new URL(assetUrl(p), location.href).href
 const FONT = ['Overpass'], empty = { type: 'FeatureCollection' as const, features: [] }
 const w = (...s: number[]) => ['interpolate', ['exponential', 1.6], ['zoom'], ...s]
 const base = { source: 'vn' }

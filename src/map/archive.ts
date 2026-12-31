@@ -1,12 +1,12 @@
 import { FileSource, PMTiles, type Source } from 'pmtiles'
 import { CONFIG } from '../data/config'
-import { embedded, SINGLE } from '../data/embedded'
+import { assetUrl, embedded, SINGLE } from '../data/embedded'
 class Memory implements Source {
   constructor(private u: Uint8Array<ArrayBuffer>) {}
   getKey() { return 'embedded-vietnam' }
   async getBytes(o: number, n: number) { return { data: this.u.buffer.slice(o, o + n) } }
 }
-const make = () => new PMTiles(SINGLE ? new Memory(embedded(CONFIG.TILES_URL)!) : new URL(CONFIG.TILES_URL, typeof location === 'undefined' ? 'http://localhost' : location.href).href)
+const make = () => new PMTiles(SINGLE ? new Memory(embedded(CONFIG.TILES_URL)!) : new URL(assetUrl(CONFIG.TILES_URL), typeof location === 'undefined' ? 'http://localhost' : location.href).href)
 let current = make()
 const listeners = new Set<(a: PMTiles) => void>()
 export const archive = () => current

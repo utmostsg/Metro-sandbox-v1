@@ -3,7 +3,7 @@ import { ArrowLeft, Box, Download, Lock, Map as MapIcon, Smartphone, Table2, Upl
 import { CONFIG } from '../data/config'
 import { backup, cancelTool, closeProject, deleteProject, get, openProject, set, startTool, toast, useStore, type Tool } from '../data/store'
 import { createProject, gates, newId, parseProject } from '../domain/project'
-import { SINGLE } from '../data/embedded'
+import { REDUCED } from '../data/embedded'
 import { useArchiveFile } from '../map/archive'
 import { MapView } from '../map/MapView'
 import { SchematicView } from '../schematic/SchematicView'
@@ -37,14 +37,14 @@ function Library() {
   return <><main className="library"><h1>{CONFIG.GAME_NAME}</h1><form onSubmit={e => { e.preventDefault(); if (name.trim()) openProject(createProject(name)) }}><label>Tên map mới<input value={name} maxLength={60} onChange={e => setName(e.target.value)} autoComplete="off" /></label><button className="primary" disabled={!name.trim()}>New Map</button></form>
     {error && <p className="bad" role="alert">{error}</p>}
     <ul className="maps">{index.map(m => <li key={m.id}><button className="open" onClick={() => openProject(m.id)}><b>{m.name}</b><small>{m.stations} ga, {m.lines} tuyến, sửa {fmtDate(m.updatedAt)}</small></button><button onClick={() => setAsk(m)} aria-label={`Delete ${m.name}`}>Delete</button></li>)}</ul>
-    <button className="quiet" onClick={() => file.current?.click()}><Upload size={15} /> Mở bản sao lưu</button><input ref={file} type="file" accept=".json" hidden onChange={e => void load(e.target.files?.[0])} />{SINGLE && <DetailMap />}</main><Credit />
+    <button className="quiet" onClick={() => file.current?.click()}><Upload size={15} /> Mở bản sao lưu</button><input ref={file} type="file" accept=".json" hidden onChange={e => void load(e.target.files?.[0])} />{REDUCED && <DetailMap />}</main><Credit />
     {ask && <Confirm title={`Xóa map ${ask.name}?`} text="Mọi ga và tuyến trong map này sẽ mất, không khôi phục được." action="Delete" onNo={() => setAsk(null)} onYes={() => { deleteProject(ask.id); setAsk(null) }} />}</>
 }
-/** The single-file build carries a reduced map; the full archive can be opened from disk for the session. */
+/** The single-file and Pages builds carry a reduced map; the full archive can be opened from disk for the session. */
 function DetailMap() {
   const ref = useRef<HTMLInputElement>(null), [zoom, setZoom] = useState(0)
   const load = async (f?: File) => { if (!f) return; try { setZoom(await useArchiveFile(f)); toast('Đã nạp bản đồ chi tiết.') } catch (e) { toast((e as Error).message, 'warn') } }
-  return <div><button className="quiet" onClick={() => ref.current?.click()}><MapIcon size={15} /> Nạp bản đồ chi tiết</button><p className="hint">{zoom >= 14 ? 'Đang dùng bản đồ chi tiết.' : 'File này kèm bản đồ thu gọn: thiếu phố nhỏ, và suối nhỏ có thể không bị chặn khi đặt ga.'}</p><input ref={ref} type="file" accept=".pmtiles" hidden onChange={e => void load(e.target.files?.[0])} /></div>
+  return <div><button className="quiet" onClick={() => ref.current?.click()}><MapIcon size={15} /> Nạp bản đồ chi tiết</button><p className="hint">{zoom >= 14 ? 'Đang dùng bản đồ chi tiết.' : 'Đang dùng bản đồ thu gọn: thiếu phố nhỏ, và suối nhỏ có thể không bị chặn khi đặt ga.'}</p><input ref={ref} type="file" accept=".pmtiles" hidden onChange={e => void load(e.target.files?.[0])} /></div>
 }
 const TOOLS: [Tool, string][] = [['station', 'New Station'], ['rail', 'New Connection'], ['walk', 'Add Path']]
 function Hud({ hour }: { hour: number }) {

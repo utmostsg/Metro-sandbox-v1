@@ -18,10 +18,11 @@ function tiles(file: string): Plugin {
   return { name: 'metro-tiles', configureServer(s) { s.middlewares.use(mw) }, configurePreviewServer(s) { s.middlewares.use(mw) } }
 }
 export default defineConfig(({ mode }) => ({
+  base: mode === 'pages' ? '/Metro-sandbox-v1/' : '/',
   plugins: [react(), tiles(path.resolve(loadEnv(mode, process.cwd(), 'METRO_').METRO_PMTILES ?? 'data-source/vietnam-z14.pmtiles'))],
   server: { port: 5317, strictPort: true }, preview: { port: 5318, strictPort: true },
   worker: { format: 'es' }, ...(mode === 'single' ? { publicDir: false, resolve: { alias: Object.fromEntries(['html2canvas', 'dompurify', 'canvg'].map(n => [n, path.resolve('src/data/stub.ts')])) } } : {}),
   // The single-file build inlines fonts and all lazy chunks; scripts/build-single.mjs then packs the rest.
-  build: { target: 'es2022', chunkSizeWarningLimit: 4000, ...(mode === 'single' ? { outDir: 'dist-single', assetsInlineLimit: 1e8, cssCodeSplit: false, rolldownOptions: { output: { codeSplitting: false } } } : {}) },
+  build: { target: 'es2022', chunkSizeWarningLimit: 4000, ...(mode === 'single' ? { outDir: 'dist-single', assetsInlineLimit: 1e8, cssCodeSplit: false, rolldownOptions: { output: { codeSplitting: false } } } : mode === 'pages' ? { outDir: 'dist-pages' } : {}) },
   test: { include: ['tests/unit/**/*.test.ts'] },
 } as never))

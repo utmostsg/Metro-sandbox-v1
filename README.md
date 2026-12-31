@@ -1,5 +1,7 @@
 # Metro Sandbox
 
+**Chơi ngay: https://utmostsg.github.io/Metro-sandbox-v1/**
+
 Web game sandbox: đặt ga và nối tuyến metro trên bản đồ OpenStreetMap của Việt Nam, xem sơ đồ giản lược, vào sân ga 3D, tìm đường và xuất vé mô phỏng. Chạy hoàn toàn trong trình duyệt, không cần tài khoản.
 
 ## Chạy
@@ -42,6 +44,10 @@ pmtiles extract vietnam-z14.pmtiles mini-z11.pmtiles --region=public/geo/vietnam
 ```
 
 Bản đồ thu gọn thiếu phố nhỏ và suối nhỏ. Nút "Nạp bản đồ chi tiết" dùng file 658 MB cho đến khi đóng trang. `node scripts/check-single.mjs` thử file này khi ngắt mạng.
+
+## GitHub Pages
+
+`npm run build:pages` tạo `dist-pages/`, nội dung của nhánh `gh-pages`. Bản này dùng bản đồ mức zoom 12 (74 MB, trình duyệt chỉ tải phần đang xem), đường dẫn đặt ở `METRO_PMTILES_PAGES` trong `.env.local`. GitHub không nhận file trên 100 MB nên không dùng được bản mức 14.
 
 ## Cách chơi
 
